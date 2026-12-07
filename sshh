@@ -1,0 +1,725 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Гайд по выборам и достижениям</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=IBM+Plex+Mono:wght@500&family=Unbounded:wght@600&display=swap">
+<style>
+/* Layout: одна колонка 780px; шапка-липучка со счётчиком, главы со ступенями «номер слева, варианты справа» */
+:root {
+  --bg: #e9edf1;
+  --surface: #f6f8fa;
+  --fg: #1a2027;
+  --muted: #58636f;
+  --line: #d0d7de;
+  --accent: #0b6b78;
+  --on-accent: #ffffff;
+  --accent-soft: #d3ebee;
+  --gold: #7d5208;
+  --gold-soft: #f1e3bf;
+  --pos: #1d6a3d;
+  --neg: #a1242d;
+  --done: #7d8792;
+  --done-bg: #e1e5e9;
+  --f-display: 'Unbounded', 'Arial Black', sans-serif;
+  --f-body: 'Golos Text', 'Segoe UI', system-ui, sans-serif;
+  --f-mono: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1217;
+    --surface: #151b22;
+    --fg: #e6ebf0;
+    --muted: #8f9aa6;
+    --line: #27313b;
+    --accent: #52c1cf;
+    --on-accent: #0e1217;
+    --accent-soft: #15353b;
+    --gold: #e2b24d;
+    --gold-soft: #33290f;
+    --pos: #6cc58b;
+    --neg: #f08088;
+    --done: #66717d;
+    --done-bg: #1a2129;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e1217;
+  --surface: #151b22;
+  --fg: #e6ebf0;
+  --muted: #8f9aa6;
+  --line: #27313b;
+  --accent: #52c1cf;
+  --on-accent: #0e1217;
+  --accent-soft: #15353b;
+  --gold: #e2b24d;
+  --gold-soft: #33290f;
+  --pos: #6cc58b;
+  --neg: #f08088;
+  --done: #66717d;
+  --done-bg: #1a2129;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { background: var(--bg); }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--f-body);
+  font-size: 16px;
+  line-height: 1.5;
+  padding-block: 0 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  height: env(safe-area-inset-top, 0px);
+  z-index: 10;
+  background: var(--surface);
+}
+.page { max-width: 780px; margin-inline: auto; }
+
+/* Hero */
+.hero { padding-block: 2rem 1.25rem; }
+h1 {
+  font-family: var(--f-display);
+  font-weight: 600;
+  font-size: clamp(1.3rem, 4.6vw, 1.85rem);
+  line-height: 1.2;
+  margin: 0 0 .75rem;
+  text-wrap: balance;
+}
+.hint { margin: 0 0 1.1rem; color: var(--muted); max-width: 60ch; }
+.jump { display: flex; flex-wrap: wrap; gap: .5rem; }
+.jump button {
+  appearance: none;
+  font: inherit;
+  font-size: .85rem;
+  color: var(--fg);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: .3rem .85rem;
+  cursor: pointer;
+}
+.jump button:hover { border-color: var(--accent); color: var(--accent); }
+
+/* Sticky bar */
+.bar {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 11;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: .6rem .85rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem 1rem;
+}
+.bar::before {
+  content: "";
+  position: absolute;
+  inset: -1px -1px auto -1px;
+  height: 3px;
+  border-radius: 10px 10px 0 0;
+  background: var(--line);
+}
+.stats { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.1rem; min-width: 0; }
+.stat { font-size: .85rem; color: var(--muted); white-space: nowrap; }
+.stat b { font-family: var(--f-mono); font-weight: 500; color: var(--fg); margin-left: .35rem; font-variant-numeric: tabular-nums; }
+.meter { position: absolute; left: 0; right: 0; top: 0; height: 3px; border-radius: 10px 10px 0 0; overflow: hidden; }
+.meter i { display: block; height: 100%; width: 0; background: var(--gold); transition: width .25s ease; }
+.tools { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .9rem; }
+.sw { display: inline-flex; align-items: center; gap: .45rem; font-size: .85rem; cursor: pointer; }
+.sw input { accent-color: var(--accent); width: 1rem; height: 1rem; margin: 0; }
+.btn {
+  appearance: none;
+  font: inherit;
+  font-size: .85rem;
+  color: var(--muted);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: .2rem .65rem;
+  cursor: pointer;
+}
+.btn:hover { color: var(--fg); border-color: var(--muted); }
+.btn.danger { color: var(--neg); border-color: var(--neg); }
+.confirm { display: inline-flex; align-items: center; gap: .4rem; font-size: .85rem; }
+
+/* Chapters */
+.chapter { scroll-margin-top: 6rem; }
+.ch-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: .25rem 1rem;
+  margin-top: 2.5rem;
+  padding-bottom: .55rem;
+  border-bottom: 2px solid var(--fg);
+}
+.ch-head h2 {
+  font-family: var(--f-display);
+  font-weight: 600;
+  font-size: .95rem;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  margin: 0;
+}
+.ch-count { font-family: var(--f-mono); font-size: .8rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.intro { display: flex; flex-direction: column; gap: .45rem; padding-block: 1rem .25rem; }
+
+.step {
+  display: grid;
+  grid-template-columns: 3.6rem minmax(0, 1fr);
+  gap: .25rem .75rem;
+  padding-block: 1.25rem;
+  border-bottom: 1px solid var(--line);
+}
+.num {
+  align-self: start;
+  justify-self: start;
+  font-family: var(--f-mono);
+  font-weight: 500;
+  font-size: .85rem;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-radius: 6px;
+  padding: .15rem .5rem;
+  font-variant-numeric: tabular-nums;
+  transition: background .15s, color .15s;
+}
+.step.picked .num { background: var(--accent); color: var(--on-accent); }
+.main { min-width: 0; }
+.prompt { margin: 0 0 .75rem; font-weight: 500; text-wrap: pretty; }
+.items { display: flex; flex-direction: column; gap: .45rem; }
+
+.sub { margin: .5rem 0 .05rem; font-weight: 500; color: var(--muted); }
+.note { margin: .15rem 0; font-size: .88rem; color: var(--muted); }
+
+.choice, .ach {
+  appearance: none;
+  font: inherit;
+  text-align: left;
+  color: var(--fg);
+  display: flex;
+  gap: .7rem;
+  align-items: flex-start;
+  width: 100%;
+  padding: .55rem .75rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  cursor: pointer;
+  transition: background .15s, color .15s, border-color .15s;
+}
+.choice:hover { border-color: var(--accent); }
+.choice.l2 { width: calc(100% - 1.25rem); margin-left: 1.25rem; }
+.body { display: flex; flex-direction: column; min-width: 0; gap: .1rem; }
+.txt { overflow-wrap: anywhere; }
+.fx { font-size: .82rem; color: var(--muted); overflow-wrap: anywhere; }
+.fx b, .note b { font-family: var(--f-mono); font-weight: 500; font-variant-numeric: tabular-nums; }
+.pos { color: var(--pos); }
+.neg { color: var(--neg); }
+
+.box {
+  position: relative;
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  border: 1.5px solid var(--accent);
+  border-radius: 4px;
+  transition: background .15s, border-color .15s;
+}
+.choice.marked .box { background: var(--done); border-color: var(--done); }
+.choice.marked .box::after {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 1px;
+  width: 5px;
+  height: 10px;
+  border: solid var(--surface);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.ach {
+  background: var(--gold-soft);
+  border-color: transparent;
+  color: var(--gold);
+}
+.ach:hover { border-color: var(--gold); }
+.ach .star { flex: none; width: 18px; text-align: center; line-height: 1.5; font-size: 1rem; }
+.ach .star::before { content: "★"; }
+.ach .aname { font-weight: 600; }
+.ach .acond { font-size: .82rem; opacity: .85; }
+.ach .tag { font-size: .68rem; letter-spacing: .08em; text-transform: uppercase; opacity: .8; }
+
+.marked.choice, .marked.ach { background: var(--done-bg); color: var(--done); border-color: transparent; }
+.marked .fx, .marked .acond { color: var(--done); }
+.marked .fx b { color: inherit; }
+.ach.marked .star::before { content: "✓"; }
+
+.hide-done .marked { display: none; }
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+@media (max-width: 520px) {
+  .step { grid-template-columns: 3rem minmax(0, 1fr); gap: .25rem .5rem; }
+  .ch-head { margin-top: 2rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
+</style>
+
+<div class="page">
+  <section class="hero">
+    <h1>Гайд по выборам и достижениям</h1>
+    <p class="hint">Нажми на вариант или достижение, чтобы отметить его. Отмеченное станет серым и сохранится в этом браузере.</p>
+    <nav class="jump" id="jump" aria-label="Главы"></nav>
+  </section>
+
+  <div class="bar" role="region" aria-label="Прогресс">
+    <div class="meter" aria-hidden="true"><i id="meterFill"></i></div>
+    <div class="stats">
+      <span class="stat">Достижения<b id="achStat">0/0</b></span>
+      <span class="stat">Выборы<b id="chStat">0/0</b></span>
+    </div>
+    <div class="tools">
+      <label class="sw" for="hideDone"><input type="checkbox" id="hideDone"> Скрыть отмеченное</label>
+      <span id="resetWrap"><button type="button" class="btn" id="resetBtn">Сбросить</button></span>
+    </div>
+  </div>
+
+  <main id="chapters"></main>
+</div>
+
+<script>
+(function () {
+  var DATA = `
+# Начало
+* Приготовлено с душой || сюжетное
+@ 1 | Виктор: "На горизонте нет никого, кто мог бы стать помехой..."
+> Следовать указаниям Дакоты и направиться в архив
+! смотрим все документы и получаем достижение
+* Любопытство - не порок
+> Сделать по своему и вломиться в кабинет Берроуза
+@ 2 | ???: "Серьезно? Ладно. Сам найду"
+> Сопротивляться — Незнакомцу это не понравилось -5
+> Стоять спокойно — Незнакомцу это понравилось +5
+* Их было четверо || сюжетное
+@ 3 | Кассиан: "Гражданочка, не бойтесь - тут все ребята хорошие"
+> Ответить — Кассиану это понравилось +5
+> Промолчать — Незнакомцу это понравилось +5
+> ПРЯЧЬСЯ — Дакоте это понравилось +5, -5 человечности
+* Добрая душа || сюжетное
+@ 4 | "Я чувствовала себя как... как, наверное, дикие животные..."
+> Не хочу больше так себя чувствовать — +5 человечности
+> ПРИМИ СЕБЯ — -5 человечности
+@ 5 | "Илая выпускает собаку на задний двор и направляется в кухню..."
+> Осмотреть тело — Незнакомцу это понравилось +5
+* Начнем с осмотра
+> Покормить собаку
+* Собака носатой породы
+@ 6 | Илая: "Хм..."
+> Мне нравится — Деймону это понравилось +5
+> Сносно
+> Не нравится
+* Знак внимания || сюжетное
+@ 7 | "Доставив Илаю в участок и в сотый раз справившись о ее комфорте..."
+> Пойти искать Кассиана
+* Подъем!
+> Подождать еще
+@ 8 | Кассиан: "Согласно моему плану, у нас еще достаточно времени"
+> О работе
+>> Я не имею ничего против СОБА
+>> Я не доверяю СОБА — Кассиану это не понравилось -5
+> О Деймоне
+>> Он не злодей — Кассиану это понравилось +5
+>> Он преступник
+>> Я сама разберусь, кто передо мной
+@ 9 | "Но Илая не торопилась..."
+> Остаться на улице
+>> Взять за руку — Кассиану это понравилось +5
+>> Не отвечать
+> Войти
+@ 10 | Дакота: "Хорошо, спрашивай. Только давай быстро"
+> Спросить об "Эхо"
+>> Он и сам ничего — Дакоте это не понравилось -5
+>> Это удобно
+>> Он надежный — Дакоте это понравилось +5
+? Дакота: "Я взяла отгул на днях..."
+>> Я не знаю — Дакота это запомнит, -15
+>> Да — Дакота это запомнит, +5
+> Спросить о Деймоне
+>> Я дала ему шанс — Дакоте это не понравилось -5
+>> Держи врагов ближе — Дакоте это понравилось +5
+>> Он мне интересен — Дакоте это не понравилось -5
+? Дакота: "Кстати в этом его логове ты не видела..."
+! (Это решение в будущем отразится на вашем окружении) (Последствия п.19)
+>> Сдать его — Дакота запомнит это
+* Стукач
+>> Солгать — Дакота запомнит это
+* Соучастник
+
+# Лаборатория
+! По сюжету: -20 человечности
+@ 11 | Мясо: "Дом — не там, куда ты идёшь."
+> Сопротивляться — +5 человечности
+> Подчиниться — -5 человечности
+@ 12 | Мясо: "Я звал многих, дитя..."
+> Сопротивляться — +5 человечности
+> Подчиниться — -5 человечности
+@ 13 | "Голос замолчал. В тишине звучало приглашение..."
+> Почему ты скрываешься?
+* Из темноты
+* Сила духа || Дважды сопротивляться
+* Образцовая жертва || Дважды подчиниться
+* Оценка - отлично. Знание - нулевое || После всех вопросов
+@ 14 | "Отдышавшись, Илая поднялась и прошла вглубь дома"
+> Проверить комнату отца
+* Дорогой Метью
+> Зайти в лабораторию
+@ 15 | Деймон: "Я хочу побыть один"
+> Уйти
+> Послать его
+@ 16 | Деймон: "Что? Нет, я не буду.."
+> Спросить про знакомство с отцом
+>> Бесплатный сыр только в мышеловке — Деймону это не понравилось -5
+>> Проклятые корпорации — Деймону это понравилось +5
+> Спросить про "Эхо" — Деймону это понравилось +5 (?)
+> Спросить про прошлое
+>> Ты - чудовище — Деймон это запомнит (Данный ответ закрывает диалог)
+>> Это уже не важно — Деймон это запомнит
+>> Коснуться его руки — Деймон это запомнит, +30, Это решение в будущем отразится на вашем окружении (катсцена)
+> Спросить о Кассиане
+>> Он понадежнее тебя будет — Деймону это не понравилось -5
+>> Надоедливый
+>> Подозрительный
+* Из первых уст || Если задали все вопросы Деймону и у вас нормальные отношения
+* Уроки музыки || за сцену после диалога
+@ 17 | "Илая в исступлении"
+> Похвалить Кассиана
+> Похвалить Деймона
+> Похвалить обоих
+> Не комментировать
+@ 18 | Кассиан: "А были ли до этого видения.."
+> Да
+> Не хочу об этом
+@ 19 | "Илая не успела толком осмотреться как на нее налетел Деймон"
+! (Если в п.10 рассказали Дакоте об убежище -30, Если не рассказали то + 15. Деймон в любом из исходов это запомнит)
+
+# Трущобы
+@ 20 | Деймон: "Само собой, Только все нужно делать быстро и тихо"
+> Убегать — Деймон это запомнит (Далее пункт 22)
+> Позвать Кассиана — (Пункт 21)
+@ 21 | Кассиан: "Не спеши, она еще не решила с кем ей безопаснее"
+> Пойти с Кассианом — Кассиан это запомнит +15
+* Слово Офицера
+> Пойти с Деймоном — Деймон это запомнит +15
+* Молча и быстро
+@ 21.1 | Кассиан: "Верь мне"
+> Сопротивляться — Кассиан это запомнит -15
+> Поддаться — Кассиан это запомнит +15
+@ 22 | "Илая побледнела. Что-то не так..."
+> Ответить
+>> Приду — Дакоте это понравилось +5
+>> Не приду — Дакота запомнит это -15
+> Не отвечать — Дакота -15
+* Ping || При ответе и согласии на встречу
+* Абонент недоступен || Если проигнорировать
+@ 22.1 | Дакота: "Во первых другого нет.."
+> Я доверяю только Деймону
+> Я доверяю только Кассиану
+> Никому не доверяю
+> Доверяю только тебе — Дакота запомнит это, +15
+! После "Доверяю только тебе":
+@ 22.2 | Дакота: "Кассиан - сын своей матери..."
+> Ты права — Дакоте это понравилось +5 (выход на пункт 22.3)
+> У тебя паранойя — Дакоте это не понравилось -5
+@ 22.3 | Дакота: Все так..
+> Обнять ее — Дакоте это понравилось +5
+> Поцеловать — Это решение в будущем отразится на вашем окружении
+! После выбора "Поцеловать":
+! По прокачанным романтическим отношениям:
+* Repos, soldat
+* La Fère || вы получаете оружие
+! По не прокачанным романтическим отношениям:
+* Вольно
+
+# Праздник
+* Сдается мне, мы больше не в Эхо || сюжетное
+@ 23 | "Это был тот самый голос. Может, слегка искаженный..."
+> Подойти ближе
+> Попятиться назад
+@ 24 | Мясо: "Наш выскочка снова перетягивает внимание на себя"
+> Это правда — Деймону это не понравилось -5, Мясу это понравилось
+> Меня устраивает — Деймону это не понравилось -5 , Мясу это не понравилось
+> Промолчать — +5 человечности
+@ 25 | Мясо: "А вы сами... как бы оценили своего провожатого?"
+> Он ничего.. — Деймон это запомнит +15, Мясу это понравилось
+> Не впечатлил — Деймону это не понравилось -5
+> Промолчать — +5 человечности
+* Право хранить молчание || Если трижды промолчать за игру(?)
+@ 26 | Мясо: "И наконец мадам.. хорош ли я собою?"
+> Вполне — Деймону и Кассиану это не понравилось -5, Мясу это понравилось
+> Отнюдь — Деймону и Кассиану это понравилось +5, Мясу это понравилось
+> Промолчать — Мясу это не понравилось, -10 человечности
+! Возможность в третий раз проигнорировать Мясо появляется только после того, как вы проигнорировали его первые два раза.
+* Дурные манеры || Полностью игнорировать Мясо
+@ 27 | Мясо: "НЕ ТЫ СВЕТОЧ, Я ОБРАЩАЮСЬ К ЛЕДИ"
+> Кто твои люди?
+>> Вы не мои люди — Мясу это не понравилось
+>> Я не делю людей на своих и чужих — Кассиану это понравилось +5
+>> Вы не лучше корпов — Деймону это понравилось +5
+! (Вопрос "Что с нами будет" завершает диалог досрочно)
+@ 28 | Мясо: "ИДИТЕ ЖЕ! ПРАЗДНУЙТЕ!"
+> Уйти — Деймон это запомнит -15
+* Каждый сам за себя
+> Я не уйду без Деймона — Деймон это запомнит +15
+* Своих не бросаем
+@ 29 | Кассиан: "Хорошо подмечено..."
+> Да, и правда подозрительно
+> Расслабься — +5 Кассиан
+@ 30 | Кассиан: "Меня, может тоже здоровяком считают"
+> Нет, тебя не боюсь — Кассиану это понравилось +5
+> Да, и ты тоже подозрительный
+@ 31 | Кассиан: Ты как-то слишком расслаблена
+> И что с того? — Кассиану это не понравилось -5
+> С таким сопровождающим не о чем переживать — Кассиан это запомнит +15
+@ 32 | Деймон: "Да иди ты. У меня есть друзья"
+> Да, я например — Деймон это запомнит +15
+> Да, мой отец например
+> Нет у тебя друзей — Деймон это запомнит -15
+@ 33 | Деймон: "После Кассиана?"
+> Это ты к чему клонишь? — Вариант ответа, который нужен для получения достижения "Мечтай" (У вас должна быть высокая симпатия Деймона)
+> Хотела доказать что он не прав — Деймону это понравилось +5
+@ 34 | Деймон: "Ничего подобного. Ты какая-то гиперактивная"
+> Тебе-то что? — Деймону это не понравилось -5
+> Мне лучше — Деймону это понравилось +5
+@ 35 | Кассиан: "А мне у нас в центре больше нравится"
+! Если симпатия с персонажами невысокая, доступен только вариант "Собраться всем вместе"
+! При высокой симпатии с обоими персонажами появляется оповещение: "Провести вечер только с одним из них"
+> Собраться всем вместе
+> Пригласить Деймона — Это решение в будущем отразится на вашем окружении (катсцена) Деймону это понравилось +5
+> Пригласить Кассиана — Это решение в будущем отразится на вашем окружении (катсцена)
+* Собака друг человека || После приглашения на танец Кассиана
+* Но другом не зови || После приглашения на танец Деймона
+* Ты все еще чучело || По высокой симпатии Деймона
+* Мечтай || По высокой симпатии Деймона
+* Торт был ложью
+
+# Финальный выбор
+@ 35 | "Зрение пришло в норму..."
+> УБИТЬ! РАЗОРВАТЬ! — Мясу это понравилось, -10 человечности
+> (текст варианта не указан) — Мясу это понравилось
+> КАССИАН! ПОМОГИ! — Без оповещений (Предположительно выбор для сохранения человечности)
+* Ecce Ноmо || Если выбирали человечные варианты + "КАССИАН! ПОМОГИ!"
+* Hоmо Vacuus || Если выбирали нечеловечные варианты + "УБИТЬ! РАЗОРВАТЬ!"
+! Если у вас был средний выбор:
+* Ce digne seigneur || Не использовали подарок Дакоты
+* Misère || Использовали подарок Дакоты
+* Чистовик || Получили все остальные достижения
+`;
+
+  function esc(s) {
+    return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function fxHtml(s) {
+    return esc(s).replace(/([+\-−]\s?\d+)/g, function (m) {
+      return '<b class="' + (m.trim().charAt(0) === '+' ? 'pos' : 'neg') + '">' + m + '</b>';
+    });
+  }
+  function hash(s) {
+    var h = 5381;
+    for (var i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0;
+    return (h >>> 0).toString(36);
+  }
+
+  var KEY = 'guide-marks-v1';
+  var HIDE_KEY = 'guide-hide-v1';
+  var marks = new Set();
+  try {
+    var raw = localStorage.getItem(KEY);
+    if (raw) marks = new Set(JSON.parse(raw));
+  } catch (e) {}
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(Array.from(marks))); } catch (e) {}
+  }
+
+  /* Разбор текста гайда */
+  var chapters = [];
+  var ch = null, step = null;
+  var seen = new Set();
+  function uid(base) {
+    var id = base, n = 1;
+    while (seen.has(id)) id = base + '~' + (++n);
+    seen.add(id);
+    return id;
+  }
+  DATA.split('\n').forEach(function (line) {
+    if (!line.trim()) return;
+    var m = line.match(/^(>>|>|#|@|\?|\*|!)\s+(.*)$/);
+    if (!m) return;
+    var k = m[1], body = m[2].trim();
+    if (k === '#') {
+      ch = { name: body, intro: [], steps: [] };
+      chapters.push(ch);
+      step = null;
+      return;
+    }
+    if (k === '@') {
+      var bar = body.indexOf('|');
+      step = { num: body.slice(0, bar).trim(), text: body.slice(bar + 1).trim(), items: [] };
+      ch.steps.push(step);
+      return;
+    }
+    var list = step ? step.items : ch.intro;
+    var scope = (chapters.length - 1) + '.' + (step ? step.num : 'i') + '.';
+    if (k === '>' || k === '>>') {
+      var i = body.indexOf(' — ');
+      list.push({
+        k: 'choice', lvl: k === '>>' ? 2 : 1,
+        text: i < 0 ? body : body.slice(0, i),
+        fx: i < 0 ? '' : body.slice(i + 3),
+        id: uid(scope + 'c.' + hash(body))
+      });
+    } else if (k === '*') {
+      var j = body.indexOf(' || ');
+      list.push({
+        k: 'ach',
+        text: j < 0 ? body : body.slice(0, j),
+        cond: j < 0 ? '' : body.slice(j + 4),
+        id: uid(scope + 'a.' + hash(body))
+      });
+    } else if (k === '?') {
+      list.push({ k: 'sub', text: body });
+    } else if (k === '!') {
+      list.push({ k: 'note', text: body });
+    }
+  });
+
+  /* Вывод */
+  function itemHtml(it) {
+    var on = marks.has(it.id);
+    if (it.k === 'choice') {
+      return '<button type="button" class="choice l' + it.lvl + (on ? ' marked' : '') + '" data-id="' + it.id + '" aria-pressed="' + on + '">' +
+        '<span class="box" aria-hidden="true"></span>' +
+        '<span class="body"><span class="txt">' + esc(it.text) + '</span>' +
+        (it.fx ? '<span class="fx">' + fxHtml(it.fx) + '</span>' : '') +
+        '</span></button>';
+    }
+    if (it.k === 'ach') {
+      return '<button type="button" class="ach' + (on ? ' marked' : '') + '" data-id="' + it.id + '" aria-pressed="' + on + '">' +
+        '<span class="star" aria-hidden="true"></span>' +
+        '<span class="body"><span class="tag">Достижение</span><span class="aname">' + esc(it.text) + '</span>' +
+        (it.cond ? '<span class="acond">' + esc(it.cond) + '</span>' : '') +
+        '</span></button>';
+    }
+    if (it.k === 'sub') return '<p class="sub">' + esc(it.text) + '</p>';
+    return '<p class="note">' + fxHtml(it.text) + '</p>';
+  }
+
+  var root = document.getElementById('chapters');
+  root.innerHTML = chapters.map(function (c, ci) {
+    var intro = c.intro.length ? '<div class="intro">' + c.intro.map(itemHtml).join('') + '</div>' : '';
+    var steps = c.steps.map(function (s) {
+      return '<section class="step"><div class="num">' + esc(s.num) + '</div><div class="main">' +
+        '<p class="prompt">' + esc(s.text) + '</p><div class="items">' + s.items.map(itemHtml).join('') + '</div></div></section>';
+    }).join('');
+    return '<section class="chapter" id="ch' + ci + '"><div class="ch-head"><h2>' + esc(c.name) + '</h2><span class="ch-count"></span></div>' + intro + steps + '</section>';
+  }).join('');
+
+  document.getElementById('jump').innerHTML = chapters.map(function (c, ci) {
+    return '<button type="button" data-jump="ch' + ci + '">' + esc(c.name) + '</button>';
+  }).join('');
+
+  /* Счётчики */
+  function refresh() {
+    var achs = root.querySelectorAll('.ach');
+    var achDone = root.querySelectorAll('.ach.marked').length;
+    var chs = root.querySelectorAll('.choice');
+    var chDone = root.querySelectorAll('.choice.marked').length;
+    document.getElementById('achStat').textContent = achDone + '/' + achs.length;
+    document.getElementById('chStat').textContent = chDone + '/' + chs.length;
+    document.getElementById('meterFill').style.width = (achs.length ? achDone / achs.length * 100 : 0) + '%';
+    root.querySelectorAll('.step').forEach(function (s) {
+      s.classList.toggle('picked', !!s.querySelector('.choice.marked'));
+    });
+    root.querySelectorAll('.chapter').forEach(function (c) {
+      var a = c.querySelectorAll('.ach').length;
+      var d = c.querySelectorAll('.ach.marked').length;
+      c.querySelector('.ch-count').textContent = a ? 'Достижения ' + d + '/' + a : '';
+    });
+  }
+
+  root.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-id]');
+    if (!b) return;
+    var id = b.getAttribute('data-id');
+    var on = !marks.has(id);
+    if (on) marks.add(id); else marks.delete(id);
+    b.classList.toggle('marked', on);
+    b.setAttribute('aria-pressed', String(on));
+    save();
+    refresh();
+  });
+
+  document.getElementById('jump').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-jump]');
+    if (!b) return;
+    var el = document.getElementById(b.getAttribute('data-jump'));
+    var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (el) el.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
+  });
+
+  /* Скрыть отмеченное */
+  var hide = document.getElementById('hideDone');
+  try { hide.checked = localStorage.getItem(HIDE_KEY) === '1'; } catch (e) {}
+  function applyHide() {
+    root.classList.toggle('hide-done', hide.checked);
+    try { localStorage.setItem(HIDE_KEY, hide.checked ? '1' : '0'); } catch (e) {}
+  }
+  hide.addEventListener('change', applyHide);
+  applyHide();
+
+  /* Сброс с подтверждением на странице */
+  var wrap = document.getElementById('resetWrap');
+  function resetIdle() {
+    wrap.innerHTML = '<button type="button" class="btn" id="resetBtn">Сбросить</button>';
+  }
+  wrap.addEventListener('click', function (e) {
+    var t = e.target.closest('button');
+    if (!t) return;
+    if (t.id === 'resetBtn') {
+      wrap.innerHTML = '<span class="confirm">Стереть все отметки? <button type="button" class="btn danger" id="resetYes">Да</button><button type="button" class="btn" id="resetNo">Отмена</button></span>';
+    } else if (t.id === 'resetNo') {
+      resetIdle();
+    } else if (t.id === 'resetYes') {
+      marks = new Set();
+      save();
+      root.querySelectorAll('.marked').forEach(function (n) {
+        n.classList.remove('marked');
+        n.setAttribute('aria-pressed', 'false');
+      });
+      refresh();
+      resetIdle();
+    }
+  });
+
+  refresh();
+})();
+</script>
+
+</body></html>
